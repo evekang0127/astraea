@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTROFEST 2026 — 우주 공학 축제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #C8102E;
+    --primary-dark: #A00D24;
+    --ink: #000000;
+    --canvas: #ffffff;
+    --surface-dark: #000000;
+    --surface-soft: #f7f7f7;
+    --surface-elevated: #1a1a1a;
+    --hairline: #cccccc;
+    --hairline-strong: #5e5e5e;
+    --body: #1a1a1a;
+    --mute: #757575;
+    --stone: #898989;
+    --ash: #a7a7a7;
+    --on-dark: #ffffff;
+    --on-dark-mute: rgba(255,255,255,0.7);
+    --r-sm: 2px;
+    --r-none: 0px;
+    --section-gap: 64px;
+    --content-max: 1280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--canvas); color: var(--body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== 유틸리티 바 ===== */
+  .utility-bar { background: var(--surface-dark); color: var(--on-dark-mute); height: 32px; display: flex; align-items: center; justify-content: flex-end; padding: 0 24px; font-size: 12px; }
+  .utility-bar a { color: var(--on-dark-mute); transition: color .15s; }
+  .utility-bar a:hover { color: var(--primary); }
+  .utility-bar .sep { margin: 0 8px; color: var(--hairline-strong); }
+
+  /* ===== 주 네비 ===== */
+  .primary-nav { background: var(--surface-dark); height: 64px; display: flex; align-items: center; padding: 0 24px; }
+  .primary-nav .inner { max-width: var(--content-max); width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .primary-nav .brand { font-size: 16px; font-weight: 700; color: var(--primary); letter-spacing: -.01em; }
+  .primary-nav .brand span { color: var(--on-dark); }
+  .primary-nav ul { display: flex; gap: 24px; list-style: none; }
+  .primary-nav ul a { font-size: 16px; font-weight: 700; color: var(--on-dark); transition: color .15s; }
+  .primary-nav ul a:hover { color: var(--primary); }
+  .primary-nav .cta { background: var(--primary); color: var(--ink); font-size: 16px; font-weight: 700; padding: 11px 24px; border: none; border-radius: var(--r-sm); cursor: pointer; transition: background .15s; }
+  .primary-nav .cta:hover { background: var(--primary-dark); }
+  @media (max-width: 768px) { .primary-nav ul { display: none; } }
+
+  /* ===== 히어로 (검은 캔버스) ===== */
+  .hero { background: var(--surface-dark); position: relative; overflow: hidden; padding: 80px 48px; border-bottom: 1px solid var(--surface-elevated); }
+  .hero .inner { max-width: var(--content-max); margin: 0 auto; display: flex; align-items: center; gap: 48px; }
+  .hero .copy { flex: 1; }
+  .hero .eyebrow { font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; letter-spacing: 0; }
+  .hero h1 { font-size: 48px; font-weight: 700; line-height: 1.25; color: var(--on-dark); margin-bottom: 16px; }
+  .hero .sub { font-size: 22px; font-weight: 400; line-height: 1.75; color: var(--on-dark-mute); max-width: 520px; margin-bottom: 24px; }
+  .hero .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .hero .launch-meta { display: flex; gap: 32px; margin-top: 32px; font-size: 14px; color: var(--on-dark-mute); }
+  .hero .launch-meta .label { font-weight: 700; text-transform: uppercase; font-size: 12px; color: var(--stone); margin-bottom: 4px; }
+  .hero .launch-meta .val { font-size: 16px; color: var(--on-dark); }
+  .hero .launch-meta .val .go { color: var(--primary); }
+  .hero .visual { flex: 0 0 440px; position: relative; height: 360px; background: #050510; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); overflow: hidden; }
+  .hero .visual::before { content: ''; position: absolute; top: 0; left: 0; width: 12px; height: 12px; background: var(--primary); z-index: 10; }
+  .hero .visual video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero .visual .caption { position: absolute; bottom: 12px; left: 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--on-dark-mute); z-index: 5; letter-spacing: .05em; }
+  /* 지면 */
+  .hero .visual .ground { position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--hairline-strong) 20%, var(--hairline-strong) 80%, transparent); }
+  /* ===== 본문 섹션 (흰 캔버스) ===== */
+  .body-section { background: var(--canvas); padding: var(--section-gap) 24px; }
+  .body-section .inner { max-width: var(--content-max); margin: 0 auto; }
+  .section-label { font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+  .section-title { font-size: 36px; font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 32px; }
+
+  /* 카드 그리드 */
+  .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 1024px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .card-grid { grid-template-columns: 1fr; } }
+
+  .card { position: relative; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-sm); padding: 24px; transition: border-color .15s; }
+  .card:hover { border-color: var(--primary); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; width: 12px; height: 12px; background: var(--primary); }
+  .card .badge { display: inline-block; background: var(--surface-soft); color: var(--body); font-size: 14px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-sm); margin-bottom: 12px; }
+  .card h3 { font-size: 17px; font-weight: 700; line-height: 1.47; color: var(--ink); margin-bottom: 8px; }
+  .card p { font-size: 15px; font-weight: 400; line-height: 1.67; color: var(--mute); }
+  .card .learn { display: inline-block; margin-top: 12px; font-size: 16px; font-weight: 700; color: var(--primary); }
+  .card .learn::after { content: ' →'; }
+  .card .clicks { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mute); margin-top: 8px; }
+  .card .clicks .num { font-weight: 700; color: var(--primary); }
+  .card .detail { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .3s ease, opacity .2s ease, margin .2s ease; }
+  .card:hover .detail { max-height: 80px; opacity: 1; margin-top: 8px; }
+  .card .detail span { font-size: 14px; color: var(--body); }
+
+  /* ===== CTA 스트립 (검은 캔버스) ===== */
+  .cta-strip { background: var(--surface-dark); padding: 64px 48px; text-align: center; }
+  .cta-strip h2 { font-size: 24px; font-weight: 700; color: var(--on-dark); margin-bottom: 16px; }
+  .cta-strip p { font-size: 16px; font-weight: 400; color: var(--on-dark-mute); margin-bottom: 24px; }
+  .cta-strip .btn { display: inline-block; background: var(--primary); color: var(--ink); font-size: 16px; font-weight: 700; padding: 11px 24px; border-radius: var(--r-sm); transition: background .15s; }
+  .cta-strip .btn:hover { background: var(--primary-dark); }
+  .cta-strip .btn-outline { display: inline-block; background: transparent; color: var(--on-dark); border: 1px solid var(--on-dark); font-size: 16px; font-weight: 700; padding: 11px 24px; border-radius: var(--r-sm); margin-left: 12px; transition: border-color .15s; }
+  .cta-strip .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ===== 통계 섹션 (흰 캔버스) ===== */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  @media (max-width: 768px) { .stats { grid-template-columns: 1fr; } }
+  .stat { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-sm); padding: 32px; text-align: center; }
+  .stat .num { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1.25; }
+  .stat .cap { font-size: 16px; font-weight: 400; color: var(--body); margin-top: 8px; }
+
+  /* ===== 푸터 (검은 캔버스) ===== */
+  footer { background: var(--surface-dark); color: var(--on-dark-mute); padding: 64px 48px 32px; }
+  footer .inner { max-width: var(--content-max); margin: 0 auto; }
+  footer .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline-strong); }
+  @media (max-width: 768px) { footer .cols { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { footer .cols { grid-template-columns: 1fr; } }
+  footer .col h4 { font-size: 16px; font-weight: 700; color: var(--on-dark); margin-bottom: 12px; }
+  footer .col ul { list-style: none; }
+  footer .col ul li { margin-bottom: 8px; }
+  footer .col ul a { font-size: 15px; font-weight: 400; color: var(--on-dark-mute); transition: color .15s; }
+  footer .col ul a:hover { color: var(--primary); }
+  footer .bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+  footer .bottom .legal { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--mute); }
+  footer .bottom .contact { font-size: 12px; color: var(--on-dark-mute); }
+  footer .bottom .contact a { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<!-- 유틸리티 바 -->
+<div class="utility-bar">
+  <a href="#">한국어</a>
+  <span class="sep">|</span>
+  <a href="#">EN</a>
+  <span class="sep">|</span>
+  <a href="#">로그인</a>
+</div>
+
+<!-- 주 네비 -->
+<nav class="primary-nav">
+  <div class="inner">
+    <div class="brand">ASTROFEST<span> 2026</span></div>
+    <ul>
+      <li><a href="#home">개요</a></li>
+      <li><a href="#program">프로그램</a></li>
+      <li><a href="#launch">발사 시뮬레이션</a></li>
+      <li><a href="#contact">문의</a></li>
+    </ul>
+    <a href="#" class="cta">등록하기</a>
+  </div>
+</nav>
+
+<!-- 히어로 (검은 캔버스) -->
+<section class="hero" id="home">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow">우주 공학 축제 // 2026.10.03 — 10.05</div>
+      <h1>발사대에서 궤도까지,<br>공학으로 우주를 연다</h1>
+      <p class="sub">나로우주센터에서 만나는 우주 공학 축제. 추진·위성·기상·현지자원, 네 가지 공학 분야를 직접 체험한다.</p>
+      <div class="actions">
+        <a href="#" class="cta" style="background:var(--primary);color:var(--ink);font-size:18px;font-weight:700;padding:11px 24px;border-radius:var(--r-sm);display:inline-block;">프로그램 보기</a>
+        <a href="#" style="color:var(--on-dark);border:1px solid var(--on-dark);font-size:16px;font-weight:700;padding:11px 24px;border-radius:var(--r-sm);display:inline-block;">참가 신청</a>
+      </div>
+      <div class="launch-meta">
+        <div>
+          <div class="label">위치</div>
+          <div class="val">나로우주센터</div>
+        </div>
+        <div>
+          <div class="label">T-minus</div>
+          <div class="val"><span class="go">3일 남음</span></div>
+        </div>
+        <div>
+          <div class="label">상태</div>
+          <div class="val">발사 준비 완료</div>
+        </div>
+      </div>
+    </div>
+    <div class="visual">
+      <video autoplay muted loop playsinline>
+        <source src="rocket-intro.mp4" type="video/mp4">
+      </video>
+      <div class="caption">ASTROFEST-26 // 로켓 소개 영상</div>
+    </div>
+  </div>
+</section>
+
+<!-- 본문: 프로그램 카드 (흰 캔버스) -->
+<section class="body-section" id="program">
+  <div class="inner">
+    <div class="section-label">프로그램 // Launch Manifest</div>
+    <h2 class="section-title">네 가지 공학 분야 체험</h2>
+    <div class="card-grid" id="card-grid">
+      <div class="card" data-id="loading">
+        <div class="badge">—</div>
+        <h3>불러오는 중…</h3>
+        <p>프로그램 데이터를 가져오는 중입니다.</p>
+      </div>
+    </div>
+
+    <!-- 통계 -->
+    <div class="stats">
+      <div class="stat">
+        <div class="num">4</div>
+        <div class="cap">공학 분야 체험존</div>
+      </div>
+      <div class="stat">
+        <div class="num">3일</div>
+        <div class="cap">축제 기간</div>
+      </div>
+      <div class="stat">
+        <div class="num">3일 남음</div>
+        <div class="cap">발사 카운트다운</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA 스트립 (검은 캔버스) -->
+<section class="cta-strip" id="launch">
+  <h2>발사 카운트다운에 참여하세요</h2>
+  <p>축제 하이라이트 — 점화에서 궤도 진입까지의 과정을 직접 확인한다.</p>
+  <a href="#" class="btn">등록하기</a>
+  <a href="#" class="btn-outline">문의하기</a>
+</section>
+
+<!-- 푸터 (검은 캔버스) -->
+<footer id="contact">
+  <div class="inner">
+    <div class="cols">
+      <div class="col">
+        <h4>축제</h4>
+        <ul>
+          <li><a href="#">개요</a></li>
+          <li><a href="#">프로그램</a></li>
+          <li><a href="#">발사 시뮬레이션</a></li>
+          <li><a href="#">참가 신청</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>분야</h4>
+        <ul>
+          <li><a href="#">로켓 추진</a></li>
+          <li><a href="#">위성 조립</a></li>
+          <li><a href="#">우주 기상</a></li>
+          <li><a href="#">ISRU 현지자원</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>안내</h4>
+        <ul>
+          <li><a href="#">오시는 길</a></li>
+          <li><a href="#">숙박 안내</a></li>
+          <li><a href="#">식당·편의시설</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>문의</h4>
+        <ul>
+          <li><a href="mailto:info@astrofest.kr">info@astrofest.kr</a></li>
+          <li><a href="#">061-000-0000</a></li>
+          <li><a href="#">조직위원회</a></li>
+          <li><a href="#">보도자료</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="contact">우주 공학 축제 조직위원회 / 전남 고흥군 나로우주센터</div>
+      <div class="legal">© 2026 ASTROFEST / ALL RIGHTS RESERVED</div>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://kqwpvdyitmvtthgfywvs.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtxd3B2ZHlpdG12dHRoZ2Z5d3ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3OTUwMzUsImV4cCI6MjEwNzM3MTAzNX0.L6hjJ-l-Cl2Iud7A9ahHHpVWFbLFTap_ihAU-6Uon7o';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const grid = document.getElementById('card-grid');
+
+async function loadPrograms() {
+  const { data, error } = await supabase.rpc('get_all_programs');
+
+  if (error) {
+    grid.innerHTML = '<div class="card"><h3>데이터를 불러올 수 없습니다.</h3><p>' + error.message + '</p></div>';
+    return;
+  }
+
+  grid.innerHTML = '';
+  data.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.id = p.id;
+    card.innerHTML = `
+      <div class="badge">${p.badge_text}</div>
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <div class="detail"><span>${p.detail}</span></div>
+      <span class="learn">자세히 보기</span>
+      <div class="clicks">관심도: <span class="num" data-clicks="${p.id}">${p.click_count}</span>회</div>
+    `;
+    card.addEventListener('click', async () => {
+      const { error: rpcErr } = await supabase.rpc('increment_click', { program_uuid: p.id });
+      if (!rpcErr) {
+        const el = card.querySelector(`[data-clicks="${p.id}"]`);
+        el.textContent = parseInt(el.textContent) + 1;
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+loadPrograms();
+</script>
+
+</body>
+</html>
