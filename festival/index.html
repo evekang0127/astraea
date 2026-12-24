@@ -13,15 +13,15 @@
   --bg-2: #120a0e;
   --surface: #1a0e14;
   --surface-2: #22141c;
-  --border: rgba(228,40,60,0.15);
-  --border-hover: rgba(228,40,60,0.4);
-  --primary: #e4283c;
-  --primary-dim: rgba(228,40,60,0.12);
-  --primary-dark: #b91e2f;
+  --border: rgba(255,32,48,0.2);
+  --border-hover: rgba(255,32,48,0.5);
+  --primary: #ff2030;
+  --primary-dim: rgba(255,32,48,0.15);
+  --primary-dark: #d61828;
   --text: #f0e4e8;
   --text-mute: #8a7080;
   --text-dim: #503848;
-  --accent-glow: rgba(228,40,60,0.25);
+  --accent-glow: rgba(255,32,48,0.3);
   --accent-2: #ff6b4a;
   --danger: #ff4d4d;
   --r: 6px;
@@ -437,10 +437,10 @@ async function loadPrograms() {
   data.forEach(p => {
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = '<div class="badge">'+p.badge_text+'</div><h3>'+p.title+'</h3><p>'+p.description+'</p><div class="detail"><span>'+p.detail+'</span></div>';
+    card.innerHTML = '<div class="badge">'+p.badge_text+'</div><h3>'+p.title+'</h3><p>'+p.description+'</p><div class="detail"><span>'+p.detail+'</span></div><div style="margin-top:.75rem"><a class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openDetail(\''+p.id+'\')">자세히 보기 →</a></div>';
     card.addEventListener('click', async () => {
       await supabase.rpc('increment_click', { program_uuid: p.id });
-      showToast('관심이 기록되었습니다');
+      openDetail(p.id);
     });
     grid.appendChild(card);
     const opt = document.createElement('option');
@@ -492,6 +492,7 @@ document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('cli
 
 window.scrollToSection = function(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
 window.goHome = function() { window.scrollTo({top:0,behavior:'smooth'}); };
+window.openDetail = function(id) { window.open('detail.html?id='+id, '_self'); };
 
 window.openAdminLogin = function() { openModal('admin-login-modal'); };
 
