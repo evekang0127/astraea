@@ -253,19 +253,14 @@ footer .bottom a { color: var(--primary); }
 <section class="guestbook" id="guestbook">
   <div class="section-inner">
     <div class="section-head">
-      <div class="label">// GUESTBOOK</div>
-      <h2>방명록</h2>
-      <div class="desc">축제 사이트에 방문한 흔적을 남겨주세요.</div>
+      <div class="label">// VISITORS</div>
+      <h2>방문 현황</h2>
+      <div class="desc">사이트에 접속하면 자동으로 기록됩니다.</div>
     </div>
-    <div class="form">
-      <div class="form-row">
-        <input type="text" id="gb-nick" placeholder="닉네임 (선택)" maxlength="30" style="flex:0 0 200px">
-        <input type="text" id="gb-msg" placeholder="메시지를 입력하세요" maxlength="500">
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <button class="btn btn-primary btn-sm" onclick="submitGuestbook()">방명록 남기기</button>
-        <div class="info">지금까지 <span class="count" id="gb-count">-</span>명이 방문했습니다</div>
-      </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="v-total">-</div><div class="cap">총 방문</div></div>
+      <div class="stat"><div class="num" id="v-unique">-</div><div class="cap">고유 방문자</div></div>
+      <div class="stat"><div class="num" id="v-today">-</div><div class="cap">오늘 방문</div></div>
     </div>
   </div>
 </section>
@@ -363,7 +358,7 @@ footer .bottom a { color: var(--primary); }
     <div style="display:flex;align-items:center;gap:1rem">
       <div class="tab-btns">
         <button class="tab-btn active" onclick="switchTab('clicks')">클릭 통계</button>
-        <button class="tab-btn" onclick="switchTab('guestbook')">방명록</button>
+        <button class="tab-btn" onclick="switchTab('guestbook')">방문자 기록</button>
         <button class="tab-btn" onclick="switchTab('registrations')">참가 신청</button>
         <button class="tab-btn" onclick="switchTab('inquiries')">문의</button>
       </div>
@@ -376,7 +371,7 @@ footer .bottom a { color: var(--primary); }
       <div class="click-stats" id="click-stats-container"></div>
     </div>
     <div class="tab-content" id="tab-guestbook">
-      <div class="section-head"><div class="label">// GUESTBOOK</div><h2>방명록 조회</h2></div>
+      <div class="section-head"><div class="label">// VISITORS</div><h2>방문자 기록</h2></div>
       <div class="guestbook-list" id="admin-guestbook-list"></div>
     </div>
     <div class="tab-content" id="tab-registrations">
@@ -402,6 +397,34 @@ window.supabase = supabase;
 
 const ADMIN_PASSWORD = 'astrofest2026admin';
 let programsData = [];
+
+// ===== 자동 방문자 기록 =====
+function getSessionId() {
+  let sid = sessionStorage.getItem('astrofest_sid');
+  if (!sid) {
+    sid = 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 8);
+    sessionStorage.setItem('astrofest_sid', sid);
+  }
+  return sid;
+}
+
+async function logVisit() {
+  await supabase.rpc('log_visitor', {
+    p_session_id: getSessionId(),
+    p_user_agent: navigator.userAgent,
+    p_referrer: document.referrer || '',
+    p_page: window.location.pathname
+  });
+}
+
+async function loadVisitorStats() {
+  const { data } = await supabase.rpc('get_visitor_stats');
+  if (data && data[0]) {
+    document.getElementById('v-total').textContent = data[0].total_visits;
+    document.getElementById('v-unique').textContent = data[0].unique_visitors;
+    document.getElementById('v-today').textContent = data[0].today_visits;
+  }
+}
 
 async function loadPrograms() {
   const { data, error } = await supabase.rpc('get_all_programs');
@@ -431,17 +454,7 @@ async function loadGuestbookCount() {
   document.getElementById('gb-count').textContent = data ?? 0;
 }
 
-window.submitGuestbook = async function() {
-  const nick = document.getElementById('gb-nick').value.trim();
-  const msg = document.getElementById('gb-msg').value.trim();
-  if (!msg) { showToast('메시지를 입력하세요'); return; }
-  const { error } = await supabase.rpc('submit_guestbook_entry', { p_nickname: nick, p_message: msg });
-  if (error) { showToast('오류: '+error.message); return; }
-  document.getElementById('gb-nick').value = '';
-  document.getElementById('gb-msg').value = '';
-  showToast('방명록이 등록되었습니다');
-  loadGuestbookCount();
-};
+window.submitGuestbook = async function() {};
 
 window.submitRegistration = async function() {
   const name = document.getElementById('reg-name').value.trim();
@@ -515,13 +528,17 @@ async function loadAdminData() {
     clickContainer.innerHTML = '<div class="empty">데이터가 없습니다.</div>';
   }
 
-  // 방명록
-  const { data: gb } = await supabase.rpc('get_guestbook_entries');
+  // 방명록 → 방문자 기록
+  const { data: visitors } = await supabase.rpc('get_recent_visitors');
   const gbList = document.getElementById('admin-guestbook-list');
-  if (gb && gb.length) {
-    gbList.innerHTML = gb.map(e => '<div class="guestbook-entry"><div class="nick">'+e.nickname+'</div><div class="msg">'+e.message+'</div><div class="time">'+new Date(e.created_at).toLocaleString('ko-KR')+'</div></div>').join('');
+  if (visitors && visitors.length) {
+    gbList.innerHTML = visitors.map(e => {
+      const ua = e.user_agent ? e.user_agent.substring(0, 60) : 'unknown';
+      const ref = e.referrer || '직접 접속';
+      return '<div class="guestbook-entry"><div class="nick">방문자 '+e.session_id.substring(0,8)+'</div><div class="msg">'+ua+'</div><div class="time">'+new Date(e.created_at).toLocaleString('ko-KR')+' · '+ref+'</div></div>';
+    }).join('');
   } else {
-    gbList.innerHTML = '<div class="empty">방명록이 없습니다.</div>';
+    gbList.innerHTML = '<div class="empty">방문 기록이 없습니다.</div>';
   }
 
   // 참가 신청 (직접 쿼리 — 관리자만)
@@ -559,7 +576,8 @@ function showMsg(el, msg, isError) {
 }
 
 loadPrograms();
-loadGuestbookCount();
+logVisit();
+loadVisitorStats();
 </script>
 </body>
 </html>
