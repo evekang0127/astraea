@@ -9,19 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #05060a;
-  --bg-2: #0a0e1a;
-  --surface: #0e1422;
-  --surface-2: #141c2e;
-  --border: rgba(118,185,0,0.15);
-  --border-hover: rgba(118,185,0,0.4);
-  --primary: #76b900;
-  --primary-dim: rgba(118,185,0,0.12);
-  --primary-dark: #5a8d00;
-  --text: #e4e7ee;
-  --text-mute: #7a8294;
-  --text-dim: #4a5168;
-  --accent-glow: rgba(118,185,0,0.25);
+  --bg: #0a0608;
+  --bg-2: #120a0e;
+  --surface: #1a0e14;
+  --surface-2: #22141c;
+  --border: rgba(228,40,60,0.15);
+  --border-hover: rgba(228,40,60,0.4);
+  --primary: #e4283c;
+  --primary-dim: rgba(228,40,60,0.12);
+  --primary-dark: #b91e2f;
+  --text: #f0e4e8;
+  --text-mute: #8a7080;
+  --text-dim: #503848;
+  --accent-glow: rgba(228,40,60,0.25);
+  --accent-2: #ff6b4a;
   --danger: #ff4d4d;
   --r: 6px;
   --r-lg: 12px;
@@ -31,22 +32,20 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-a { color: inherit; text-decoration: none; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
 .mono { font-family: 'JetBrains Mono', monospace; }
 
-/* 배경 효과 */
 .bg-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; background:
-  radial-gradient(ellipse 600px 400px at 20% 0%, rgba(118,185,0,0.06), transparent),
-  radial-gradient(ellipse 500px 300px at 80% 50%, rgba(100,140,255,0.04), transparent),
-  radial-gradient(ellipse 400px 600px at 50% 100%, rgba(118,185,0,0.03), transparent); }
-.bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .3;
-  background-image: linear-gradient(rgba(118,185,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(118,185,0,0.04) 1px, transparent 1px);
+  radial-gradient(ellipse 600px 400px at 20% 0%, rgba(228,40,60,0.08), transparent),
+  radial-gradient(ellipse 500px 300px at 80% 50%, rgba(255,107,74,0.05), transparent),
+  radial-gradient(ellipse 400px 600px at 50% 100%, rgba(228,40,60,0.04), transparent); }
+.bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .25;
+  background-image: linear-gradient(rgba(228,40,60,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(228,40,60,0.04) 1px, transparent 1px);
   background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black, transparent 70%); }
 
-/* 네비 */
-nav { position: sticky; top: 0; z-index: 100; background: rgba(5,6,10,0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+nav { position: sticky; top: 0; z-index: 100; background: rgba(10,6,8,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
 nav .inner { max-width: var(--max); margin: 0 auto; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
-nav .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: .5rem; }
+nav .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: .5rem; cursor: pointer; }
 nav .brand .logo { width: 28px; height: 28px; background: var(--primary); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: .7rem; color: var(--bg); font-family: 'JetBrains Mono', monospace; }
 nav .brand .logo::after { content: 'A'; }
 nav .brand span { color: var(--text-mute); font-weight: 400; }
@@ -56,15 +55,14 @@ nav ul a:hover { color: var(--primary); }
 nav .actions { display: flex; gap: .75rem; align-items: center; }
 @media (max-width: 768px) { nav ul { display: none; } }
 
-/* 버튼 */
 .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.25rem; border-radius: var(--r); font-size: .9rem; font-weight: 700; cursor: pointer; transition: all .2s; border: none; font-family: inherit; }
 .btn-primary { background: var(--primary); color: var(--bg); }
 .btn-primary:hover { background: var(--primary-dark); box-shadow: 0 0 20px var(--accent-glow); }
 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border-hover); }
 .btn-ghost:hover { background: var(--primary-dim); border-color: var(--primary); }
 .btn-sm { padding: .5rem 1rem; font-size: .8rem; }
+.btn-full { width: 100%; justify-content: center; }
 
-/* 히어로 */
 .hero { position: relative; z-index: 1; padding: 5rem 2rem 4rem; }
 .hero .inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 400px; gap: 3rem; align-items: center; }
 @media (max-width: 900px) { .hero .inner { grid-template-columns: 1fr; } .hero .visual { display: none; } }
@@ -72,7 +70,7 @@ nav .actions { display: flex; gap: .75rem; align-items: center; }
 .hero .tag .dot { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
 .hero h1 { font-size: 3rem; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -.02em; }
-.hero h1 .gr { background: linear-gradient(135deg, var(--primary), #a8e600); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero h1 .gr { background: linear-gradient(135deg, var(--primary), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .hero .sub { font-size: 1.1rem; color: var(--text-mute); max-width: 480px; margin-bottom: 2rem; }
 .hero .meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
 .hero .meta .item .lbl { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-dim); text-transform: lowercase; margin-bottom: .2rem; }
@@ -80,18 +78,16 @@ nav .actions { display: flex; gap: .75rem; align-items: center; }
 .hero .meta .item .val .go { color: var(--primary); }
 .hero .visual { position: relative; height: 320px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); background: var(--bg-2); }
 .hero .visual video { width: 100%; height: 100%; object-fit: cover; }
-.hero .visual .overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; background: linear-gradient(transparent, rgba(5,6,10,0.8)); }
+.hero .visual .overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; background: linear-gradient(transparent, rgba(10,6,8,0.85)); }
 .hero .visual .overlay .lbl { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-mute); }
 
-/* 섹션 공통 */
 section { position: relative; z-index: 1; padding: 3rem 2rem; }
 .section-inner { max-width: var(--max); margin: 0 auto; }
 .section-head { margin-bottom: 2rem; }
 .section-head .label { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--primary); margin-bottom: .5rem; }
 .section-head h2 { font-size: 1.8rem; font-weight: 700; letter-spacing: -.01em; }
-.section-head .desc { color: var(--text-mute); margin-top: .5rem; }
+.section-head .desc { color: var(--text-mute); margin-top: .5rem; font-size: .9rem; }
 
-/* 카드 */
 .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 @media (max-width: 1024px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
@@ -105,37 +101,24 @@ section { position: relative; z-index: 1; padding: 3rem 2rem; }
 .card .detail { max-height: 0; overflow: hidden; opacity: 0; transition: all .3s; }
 .card:hover .detail { max-height: 100px; opacity: 1; margin-top: .5rem; }
 .card .detail span { font-size: .8rem; color: var(--text); }
-.card .clicks { display: flex; align-items: center; gap: .4rem; margin-top: .75rem; font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-dim); }
-.card .clicks .num { color: var(--primary); font-weight: 700; }
 
-/* 통계 */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
 @media (max-width: 600px) { .stats { grid-template-columns: 1fr; } }
 .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.5rem; text-align: center; }
 .stat .num { font-size: 2rem; font-weight: 700; color: var(--primary); }
 .stat .cap { font-size: .85rem; color: var(--text-mute); margin-top: .25rem; }
 
-/* CTA */
-.cta { text-align: center; padding: 4rem 2rem; }
-.cta .inner { max-width: var(--max); margin: 0 auto; }
-.cta h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: .5rem; }
-.cta p { color: var(--text-mute); margin-bottom: 1.5rem; }
-
-/* 방명록 */
-.guestbook { padding: 3rem 2rem; }
 .guestbook .form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 2rem; }
 .guestbook .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
 @media (max-width: 600px) { .guestbook .form-row { flex-direction: column; } }
 .guestbook input, .guestbook textarea { width: 100%; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r); padding: .75rem 1rem; color: var(--text); font-family: inherit; font-size: .9rem; transition: border-color .2s; }
 .guestbook input:focus, .guestbook textarea:focus { outline: none; border-color: var(--primary); }
-.guestbook textarea { resize: vertical; min-height: 80px; }
-.guestbook .info { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--text-dim); margin-top: .5rem; }
+.guestbook .info { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--text-dim); }
 .guestbook .count { color: var(--primary); }
 
-/* 모달 */
-.modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(5,6,10,0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 2rem; }
+.modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(10,6,8,0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 2rem; }
 .modal-overlay.active { display: flex; }
-.modal { background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--r-lg); padding: 2rem; max-width: 480px; width: 100%; }
+.modal { position: relative; background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--r-lg); padding: 2rem; max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto; }
 .modal h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
 .modal .field { margin-bottom: 1rem; }
 .modal .field label { display: block; font-size: .8rem; color: var(--text-mute); margin-bottom: .3rem; }
@@ -147,31 +130,58 @@ section { position: relative; z-index: 1; padding: 3rem 2rem; }
 .modal .msg.error { color: var(--danger); }
 .modal .msg.show { display: block; }
 
-/* 관리자 패널 */
-.admin-panel { position: fixed; bottom: 0; right: 0; width: 420px; max-height: 60vh; background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--r-lg) 0 0 0; z-index: 500; display: none; flex-direction: column; }
+.admin-panel { position: fixed; inset: 0; z-index: 999; background: var(--bg); display: none; flex-direction: column; overflow-y: auto; }
 .admin-panel.active { display: flex; }
-.admin-panel .head { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-.admin-panel .head h4 { font-size: .9rem; font-weight: 700; }
-.admin-panel .head .close-admin { background: none; border: none; color: var(--text-mute); cursor: pointer; font-size: 1.2rem; }
-.admin-panel .body { overflow-y: auto; padding: 1rem 1.5rem; }
-.admin-panel .entry { padding: .75rem 0; border-bottom: 1px solid var(--border); }
-.admin-panel .entry .nick { font-size: .85rem; font-weight: 500; color: var(--primary); }
-.admin-panel .entry .msg { font-size: .8rem; color: var(--text-mute); margin: .2rem 0; }
-.admin-panel .entry .time { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-dim); }
+.admin-panel .top { background: var(--surface); border-bottom: 1px solid var(--border-hover); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+.admin-panel .top h2 { font-size: 1.2rem; font-weight: 700; }
+.admin-panel .top .tab-btns { display: flex; gap: .5rem; }
+.admin-panel .top .tab-btn { padding: .4rem 1rem; border-radius: var(--r); font-size: .85rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-mute); font-family: inherit; transition: all .2s; }
+.admin-panel .top .tab-btn.active { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+.admin-panel .body { max-width: var(--max); margin: 0 auto; padding: 2rem; width: 100%; }
+.admin-panel .tab-content { display: none; }
+.admin-panel .tab-content.active { display: block; }
 
-/* 푸터 */
+.click-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+@media (max-width: 600px) { .click-stats { grid-template-columns: 1fr; } }
+.click-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.5rem; }
+.click-stat .title { font-size: .9rem; color: var(--text-mute); margin-bottom: .5rem; }
+.click-stat .bar { height: 6px; background: var(--bg-2); border-radius: 999px; overflow: hidden; margin-top: .75rem; }
+.click-stat .bar .fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .5s; }
+.click-stat .num { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+.guestbook-list { display: flex; flex-direction: column; gap: .5rem; }
+.guestbook-entry { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.25rem; }
+.guestbook-entry .nick { font-size: .9rem; font-weight: 700; color: var(--primary); }
+.guestbook-entry .msg { font-size: .85rem; color: var(--text); margin: .3rem 0; }
+.guestbook-entry .time { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-dim); }
+
+.registrations-list { display: flex; flex-direction: column; gap: .5rem; }
+.reg-entry { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.reg-entry .info { font-size: .85rem; }
+.reg-entry .info .name { font-weight: 700; color: var(--text); }
+.reg-entry .info .meta { color: var(--text-mute); font-size: .8rem; }
+.reg-entry .status { font-family: 'JetBrains Mono', monospace; font-size: .7rem; padding: .2rem .6rem; border-radius: 999px; background: var(--primary-dim); color: var(--primary); }
+
+.inquiries-list { display: flex; flex-direction: column; gap: .5rem; }
+.inq-entry { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.25rem; }
+.inq-entry .name { font-weight: 700; color: var(--text); font-size: .9rem; }
+.inq-entry .email { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--text-dim); }
+.inq-entry .msg { font-size: .85rem; color: var(--text-mute); margin: .3rem 0; }
+.inq-entry .time { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--text-dim); }
+
+.empty { text-align: center; color: var(--text-mute); padding: 3rem; font-size: .9rem; }
+
 footer { border-top: 1px solid var(--border); padding: 2.5rem 2rem 2rem; position: relative; z-index: 1; }
 footer .inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
 @media (max-width: 768px) { footer .inner { grid-template-columns: 1fr 1fr; } }
-footer .col h4 { font-size: .85rem; font-weight: 700; margin-bottom: .75rem; color: var(--text); }
+footer .col h4 { font-size: .85rem; font-weight: 700; margin-bottom: .75rem; }
 footer .col ul { list-style: none; }
 footer .col ul li { margin-bottom: .4rem; }
 footer .col ul a { font-size: .85rem; color: var(--text-mute); transition: color .2s; }
 footer .col ul a:hover { color: var(--primary); }
 footer .bottom { max-width: var(--max); margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--text-dim); }
-footer .bottom a { color: var(--primary); cursor: pointer; }
+footer .bottom a { color: var(--primary); }
 
-/* 토스트 */
 .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface-2); border: 1px solid var(--primary); border-radius: var(--r); padding: .75rem 1.5rem; font-size: .9rem; z-index: 2000; transition: transform .3s; }
 .toast.show { transform: translateX(-50%) translateY(0); }
 </style>
@@ -183,12 +193,12 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
 
 <nav>
   <div class="inner">
-    <div class="brand"><div class="logo"></div>ASTROFEST <span>2026</span></div>
+    <div class="brand" onclick="goHome()"><div class="logo"></div>ASTROFEST <span>2026</span></div>
     <ul>
-      <li><a href="#home">개요</a></li>
-      <li><a href="#program">프로그램</a></li>
-      <li><a href="#guestbook">방명록</a></li>
-      <li><a href="#contact">문의</a></li>
+      <li><a onclick="scrollToSection('home')">개요</a></li>
+      <li><a onclick="scrollToSection('program')">프로그램</a></li>
+      <li><a onclick="scrollToSection('guestbook')">방명록</a></li>
+      <li><a onclick="scrollToSection('contact')">문의</a></li>
     </ul>
     <div class="actions">
       <button class="btn btn-ghost btn-sm" onclick="openModal('inquiry-modal')">문의</button>
@@ -209,7 +219,7 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
         <div class="item"><div class="lbl">status</div><div class="val">발사 준비 완료</div></div>
       </div>
       <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-        <button class="btn btn-primary" onclick="document.getElementById('program').scrollIntoView({behavior:'smooth'})">프로그램 보기</button>
+        <button class="btn btn-primary" onclick="scrollToSection('program')">프로그램 보기</button>
         <button class="btn btn-ghost" onclick="openModal('register-modal')">참가 신청</button>
       </div>
     </div>
@@ -227,7 +237,7 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
     <div class="section-head">
       <div class="label">// PROGRAM</div>
       <h2>네 가지 공학 분야 체험</h2>
-      <div class="desc">카드를 클릭하면 관심도가 기록됩니다.</div>
+      <div class="desc">카드를 클릭하면 상세 정보가 펼쳐집니다.</div>
     </div>
     <div class="card-grid" id="card-grid">
       <div class="card"><h3>불러오는 중…</h3><p>프로그램 데이터를 가져오는 중입니다.</p></div>
@@ -245,11 +255,11 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
     <div class="section-head">
       <div class="label">// GUESTBOOK</div>
       <h2>방명록</h2>
-      <div class="desc">축제 사이트에 방문한 흔적을 남겨주세요. (작성은 누구나, 조회는 관리자만)</div>
+      <div class="desc">축제 사이트에 방문한 흔적을 남겨주세요.</div>
     </div>
     <div class="form">
       <div class="form-row">
-        <input type="text" id="gb-nick" placeholder="닉네임 (선택, 없으면 익명)" maxlength="30" style="flex:0 0 200px">
+        <input type="text" id="gb-nick" placeholder="닉네임 (선택)" maxlength="30" style="flex:0 0 200px">
         <input type="text" id="gb-msg" placeholder="메시지를 입력하세요" maxlength="500">
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -260,10 +270,13 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
   </div>
 </section>
 
-<section class="cta" id="contact">
-  <div class="inner">
-    <h2>발사 카운트다운에 참여하세요</h2>
-    <p>축제 하이라이트 — 점화에서 궤도 진입까지의 과정을 직접 확인한다.</p>
+<section class="guestbook" id="contact" style="text-align:center">
+  <div class="section-inner">
+    <div class="section-head" style="text-align:center">
+      <div class="label">// CONTACT</div>
+      <h2>발사 카운트다운에 참여하세요</h2>
+      <div class="desc">축제 하이라이트 — 점화에서 궤도 진입까지의 과정을 직접 확인한다.</div>
+    </div>
     <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="openModal('register-modal')">등록하기</button>
       <button class="btn btn-ghost" onclick="openModal('inquiry-modal')">문의하기</button>
@@ -279,11 +292,11 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
     </div>
     <div class="col">
       <h4>축제</h4>
-      <ul><li><a href="#home">개요</a></li><li><a href="#program">프로그램</a></li><li><a href="#guestbook">방명록</a></li></ul>
+      <ul><li><a onclick="scrollToSection('home')">개요</a></li><li><a onclick="scrollToSection('program')">프로그램</a></li><li><a onclick="scrollToSection('guestbook')">방명록</a></li></ul>
     </div>
     <div class="col">
       <h4>분야</h4>
-      <ul><li><a href="#program">로켓 추진</a></li><li><a href="#program">위성 조립</a></li><li><a href="#program">우주 기상</a></li><li><a href="#program">ISRU</a></li></ul>
+      <ul><li><a onclick="scrollToSection('program')">로켓 추진</a></li><li><a onclick="scrollToSection('program')">위성 조립</a></li><li><a onclick="scrollToSection('program')">우주 기상</a></li><li><a onclick="scrollToSection('program')">ISRU</a></li></ul>
     </div>
     <div class="col">
       <h4>관리</h4>
@@ -298,7 +311,7 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
 
 <!-- 등록 모달 -->
 <div class="modal-overlay" id="register-modal">
-  <div class="modal" style="position:relative">
+  <div class="modal">
     <button class="close" onclick="closeModal('register-modal')">×</button>
     <h3>참가 신청</h3>
     <div class="field"><label>이름</label><input type="text" id="reg-name" placeholder="홍길동"></div>
@@ -315,7 +328,7 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
 
 <!-- 문의 모달 -->
 <div class="modal-overlay" id="inquiry-modal">
-  <div class="modal" style="position:relative">
+  <div class="modal">
     <button class="close" onclick="closeModal('inquiry-modal')">×</button>
     <h3>문의하기</h3>
     <div class="field"><label>이름</label><input type="text" id="inq-name" placeholder="홍길동"></div>
@@ -331,7 +344,7 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
 
 <!-- 관리자 로그인 모달 -->
 <div class="modal-overlay" id="admin-login-modal">
-  <div class="modal" style="position:relative;max-width:360px">
+  <div class="modal" style="max-width:360px">
     <button class="close" onclick="closeModal('admin-login-modal')">×</button>
     <h3>관리자 로그인</h3>
     <div class="field"><label>비밀번호</label><input type="password" id="admin-pass" placeholder="관리자 비밀번호" onkeydown="if(event.key==='Enter')adminLogin()"></div>
@@ -343,16 +356,40 @@ footer .bottom a { color: var(--primary); cursor: pointer; }
   </div>
 </div>
 
-<!-- 관리자 패널 -->
+<!-- 관리자 풀페이지 패널 -->
 <div class="admin-panel" id="admin-panel">
-  <div class="head">
-    <h4>방명록 관리 (<span id="admin-count">0</span>)</h4>
-    <button class="close-admin" onclick="closeAdmin()">×</button>
+  <div class="top">
+    <h2>관리자 대시보드</h2>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <div class="tab-btns">
+        <button class="tab-btn active" onclick="switchTab('clicks')">클릭 통계</button>
+        <button class="tab-btn" onclick="switchTab('guestbook')">방명록</button>
+        <button class="tab-btn" onclick="switchTab('registrations')">참가 신청</button>
+        <button class="tab-btn" onclick="switchTab('inquiries')">문의</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeAdmin()">나가기</button>
+    </div>
   </div>
-  <div class="body" id="admin-body"></div>
+  <div class="body">
+    <div class="tab-content active" id="tab-clicks">
+      <div class="section-head"><div class="label">// ANALYTICS</div><h2>프로그램 클릭 통계</h2></div>
+      <div class="click-stats" id="click-stats-container"></div>
+    </div>
+    <div class="tab-content" id="tab-guestbook">
+      <div class="section-head"><div class="label">// GUESTBOOK</div><h2>방명록 조회</h2></div>
+      <div class="guestbook-list" id="admin-guestbook-list"></div>
+    </div>
+    <div class="tab-content" id="tab-registrations">
+      <div class="section-head"><div class="label">// REGISTRATIONS</div><h2>참가 신청 현황</h2></div>
+      <div class="registrations-list" id="admin-reg-list"></div>
+    </div>
+    <div class="tab-content" id="tab-inquiries">
+      <div class="section-head"><div class="label">// INQUIRIES</div><h2>문의 현황</h2></div>
+      <div class="inquiries-list" id="admin-inq-list"></div>
+    </div>
+  </div>
 </div>
 
-<!-- 토스트 -->
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -360,52 +397,35 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const SUPABASE_URL = 'https://kqwpvdyitmvtthgfywvs.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtxd3B2ZHlpdG12dHRoZ2Z5d3ZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3OTUwMzUsImV4cCI6MjEwNzM3MTAzNX0.L6hjJ-l-Cl2Iud7A9ahHHpVWFbLFTap_ihAU-6Uon7o';
-
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 window.supabase = supabase;
 
-// ===== 카드 로드 =====
+const ADMIN_PASSWORD = 'astrofest2026admin';
+let programsData = [];
+
 async function loadPrograms() {
   const { data, error } = await supabase.rpc('get_all_programs');
   const grid = document.getElementById('card-grid');
   const regSelect = document.getElementById('reg-program');
-
-  if (error) {
-    grid.innerHTML = '<div class="card"><h3>데이터를 불러올 수 없습니다.</h3><p>' + error.message + '</p></div>';
-    return;
-  }
-
+  if (error) { grid.innerHTML = '<div class="card"><h3>데이터를 불러올 수 없습니다.</h3><p>'+error.message+'</p></div>'; return; }
+  programsData = data;
   grid.innerHTML = '';
   regSelect.innerHTML = '<option value="">전체 참가</option>';
-
   data.forEach(p => {
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = `
-      <div class="badge">${p.badge_text}</div>
-      <h3>${p.title}</h3>
-      <p>${p.description}</p>
-      <div class="detail"><span>${p.detail}</span></div>
-      <div class="clicks">관심도 <span class="num">${p.click_count}</span>회</div>
-    `;
+    card.innerHTML = '<div class="badge">'+p.badge_text+'</div><h3>'+p.title+'</h3><p>'+p.description+'</p><div class="detail"><span>'+p.detail+'</span></div>';
     card.addEventListener('click', async () => {
-      const { error: e } = await supabase.rpc('increment_click', { program_uuid: p.id });
-      if (!e) {
-        const el = card.querySelector('.num');
-        el.textContent = parseInt(el.textContent) + 1;
-        showToast('관심도가 기록되었습니다');
-      }
+      await supabase.rpc('increment_click', { program_uuid: p.id });
+      showToast('관심이 기록되었습니다');
     });
     grid.appendChild(card);
-
     const opt = document.createElement('option');
-    opt.value = p.id;
-    opt.textContent = p.title;
+    opt.value = p.id; opt.textContent = p.title;
     regSelect.appendChild(opt);
   });
 }
 
-// ===== 방명록 =====
 async function loadGuestbookCount() {
   const { data } = await supabase.rpc('get_guestbook_count');
   document.getElementById('gb-count').textContent = data ?? 0;
@@ -415,56 +435,50 @@ window.submitGuestbook = async function() {
   const nick = document.getElementById('gb-nick').value.trim();
   const msg = document.getElementById('gb-msg').value.trim();
   if (!msg) { showToast('메시지를 입력하세요'); return; }
-
   const { error } = await supabase.rpc('submit_guestbook_entry', { p_nickname: nick, p_message: msg });
-  if (error) { showToast('오류: ' + error.message); return; }
-
+  if (error) { showToast('오류: '+error.message); return; }
   document.getElementById('gb-nick').value = '';
   document.getElementById('gb-msg').value = '';
   showToast('방명록이 등록되었습니다');
   loadGuestbookCount();
 };
 
-// ===== 참가 신청 =====
 window.submitRegistration = async function() {
   const name = document.getElementById('reg-name').value.trim();
   const email = document.getElementById('reg-email').value.trim();
   const phone = document.getElementById('reg-phone').value.trim();
   const programId = document.getElementById('reg-program').value || null;
   const msgEl = document.getElementById('reg-msg');
-
   if (!name || !email || !phone) { showMsg(msgEl, '모든 필드를 입력하세요', true); return; }
-
   const { error } = await supabase.rpc('submit_registration', { p_name: name, p_email: email, p_phone: phone, p_program_id: programId });
-  if (error) { showMsg(msgEl, '오류: ' + error.message, true); return; }
-
+  if (error) { showMsg(msgEl, '오류: '+error.message, true); return; }
   showMsg(msgEl, '참가 신청이 완료되었습니다!', false);
-  setTimeout(() => closeModal('register-modal'), 1500);
+  setTimeout(() => { closeModal('register-modal'); clearModal('register-modal'); }, 1500);
 };
 
-// ===== 문의 =====
 window.submitInquiry = async function() {
   const name = document.getElementById('inq-name').value.trim();
   const email = document.getElementById('inq-email').value.trim();
   const msg = document.getElementById('inq-msg').value.trim();
   const msgEl = document.getElementById('inq-msg-result');
-
   if (!name || !email || !msg) { showMsg(msgEl, '모든 필드를 입력하세요', true); return; }
-
   const { error } = await supabase.rpc('submit_inquiry', { p_name: name, p_email: email, p_message: msg });
-  if (error) { showMsg(msgEl, '오류: ' + error.message, true); return; }
-
+  if (error) { showMsg(msgEl, '오류: '+error.message, true); return; }
   showMsg(msgEl, '문의가 전송되었습니다!', false);
-  setTimeout(() => closeModal('inquiry-modal'), 1500);
+  setTimeout(() => { closeModal('inquiry-modal'); clearModal('inquiry-modal'); }, 1500);
 };
 
-// ===== 모달 =====
 window.openModal = function(id) { document.getElementById(id).classList.add('active'); };
 window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
+window.clearModal = function(id) {
+  document.querySelectorAll('#'+id+' input, #'+id+' textarea, #'+id+' select').forEach(el => el.value = '');
+  const msg = document.querySelector('#'+id+' .msg');
+  if (msg) msg.classList.remove('show');
+};
 document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('active'); }));
 
-// ===== 관리자 =====
-const ADMIN_PASSWORD = 'astrofest2026admin';
+window.scrollToSection = function(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
+window.goHome = function() { window.scrollTo({top:0,behavior:'smooth'}); };
 
 window.openAdminLogin = function() { openModal('admin-login-modal'); };
 
@@ -472,39 +486,69 @@ window.adminLogin = async function() {
   const pass = document.getElementById('admin-pass').value;
   const errEl = document.getElementById('admin-err');
   if (pass !== ADMIN_PASSWORD) { showMsg(errEl, '비밀번호가 틀렸습니다', true); return; }
-
   errEl.classList.remove('show');
   closeModal('admin-login-modal');
   document.getElementById('admin-pass').value = '';
-
-  const { data, error } = await supabase.rpc('get_guestbook_entries');
-  if (error) { showToast('방명록 조회 실패'); return; }
-
-  const body = document.getElementById('admin-body');
-  body.innerHTML = '';
-  document.getElementById('admin-count').textContent = data.length;
-
-  if (data.length === 0) {
-    body.innerHTML = '<p style="color:var(--text-mute);font-size:.85rem">아직 방명록이 없습니다.</p>';
-  } else {
-    data.forEach(e => {
-      const div = document.createElement('div');
-      div.className = 'entry';
-      div.innerHTML = `<div class="nick">${e.nickname}</div><div class="msg">${e.message}</div><div class="time">${new Date(e.created_at).toLocaleString('ko-KR')}</div>`;
-      body.appendChild(div);
-    });
-  }
-
   document.getElementById('admin-panel').classList.add('active');
+  await loadAdminData();
 };
 
 window.closeAdmin = function() { document.getElementById('admin-panel').classList.remove('active'); };
 
-// ===== 유틸 =====
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+};
+
+async function loadAdminData() {
+  // 클릭 통계
+  const { data: clicks } = await supabase.rpc('get_click_stats');
+  const clickContainer = document.getElementById('click-stats-container');
+  if (clicks && clicks.length) {
+    const max = Math.max(...clicks.map(c => c.click_count), 1);
+    clickContainer.innerHTML = clicks.map(c => 
+      '<div class="click-stat"><div class="title">'+c.title+'</div><div class="num">'+c.click_count+'회</div><div class="bar"><div class="fill" style="width:'+(c.click_count/max*100)+'%"></div></div></div>'
+    ).join('');
+  } else {
+    clickContainer.innerHTML = '<div class="empty">데이터가 없습니다.</div>';
+  }
+
+  // 방명록
+  const { data: gb } = await supabase.rpc('get_guestbook_entries');
+  const gbList = document.getElementById('admin-guestbook-list');
+  if (gb && gb.length) {
+    gbList.innerHTML = gb.map(e => '<div class="guestbook-entry"><div class="nick">'+e.nickname+'</div><div class="msg">'+e.message+'</div><div class="time">'+new Date(e.created_at).toLocaleString('ko-KR')+'</div></div>').join('');
+  } else {
+    gbList.innerHTML = '<div class="empty">방명록이 없습니다.</div>';
+  }
+
+  // 참가 신청 (직접 쿼리 — 관리자만)
+  const { data: regs } = await supabase.from('registrations').select('*').order('created_at', { ascending: false }).limit(100);
+  const regList = document.getElementById('admin-reg-list');
+  if (regs && regs.length) {
+    regList.innerHTML = regs.map(r => {
+      const prog = programsData.find(p => p.id === r.program_id);
+      return '<div class="reg-entry"><div class="info"><span class="name">'+r.name+'</span> <span class="meta">'+r.email+' · '+r.phone+(prog ? ' · '+prog.title : '')+'</span></div><div class="status">'+r.status+'</div></div>';
+    }).join('');
+  } else {
+    regList.innerHTML = '<div class="empty">참가 신청이 없습니다.</div>';
+  }
+
+  // 문의 (직접 쿼리 — 관리자만)
+  const { data: inqs } = await supabase.from('inquiries').select('*').order('created_at', { ascending: false }).limit(100);
+  const inqList = document.getElementById('admin-inq-list');
+  if (inqs && inqs.length) {
+    inqList.innerHTML = inqs.map(i => '<div class="inq-entry"><div class="name">'+i.name+'</div><div class="email">'+i.email+'</div><div class="msg">'+i.message+'</div><div class="time">'+new Date(i.created_at).toLocaleString('ko-KR')+'</div></div>').join('');
+  } else {
+    inqList.innerHTML = '<div class="empty">문의가 없습니다.</div>';
+  }
+}
+
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
 
@@ -514,10 +558,8 @@ function showMsg(el, msg, isError) {
   el.classList.add('show');
 }
 
-// ===== 초기 로드 =====
 loadPrograms();
 loadGuestbookCount();
 </script>
-
 </body>
 </html>
