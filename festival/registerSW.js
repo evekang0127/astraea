@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/astraea/festival/sw.js', { scope: '/astraea/festival/' })})}
